@@ -1,9 +1,11 @@
 :root {
-  --bg: #000000;
-  --surface: #0f0f0f;
-  --line: #2a2a2a;
-  --text: #f2f2f2;
-  --muted: #a3a3a3;
+  --bg: #241a14;
+  --surface: #30241c;
+  --line: #594737;
+  --text: #f5eddd;
+  --muted: #c6b69f;
+  --coffee: #4a3528;
+  --coffee-hover: #5d4433;
   --accent: #f5b301;
 }
 
@@ -13,11 +15,64 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 82% 8%, rgba(245, 179, 1, 0.09), transparent 16rem),
+    radial-gradient(circle at 12% 82%, rgba(120, 91, 65, 0.18), transparent 24rem),
+    linear-gradient(135deg, #2b211a 0%, #241a14 58%, #1d1612 100%);
   color: var(--text);
   font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(245, 237, 221, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 237, 221, 0.038) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 88%, transparent 100%);
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.side-decoration {
+  position: fixed;
+  top: 50%;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.side-decoration-left {
+  left: 1.25rem;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.side-decoration-right {
+  right: 1.25rem;
+}
+
+.side-decoration i {
+  width: 1px;
+  height: 5.5rem;
+  background: linear-gradient(to bottom, transparent, var(--accent), transparent);
 }
 
 main {
@@ -57,7 +112,7 @@ h1 {
   margin: 0.75rem 0 1.5rem;
   font-size: 1.35rem;
   font-weight: 500;
-  color: var(--accent);
+  color: #b47c00;
 }
 
 .links {
@@ -72,12 +127,12 @@ h1 {
   display: inline-block;
   padding: 0.7rem 1.2rem;
   background: var(--accent);
-  color: #000;
+  color: var(--coffee);
   font-weight: 700;
   text-decoration: none;
   border-radius: 4px;
 }
-.btn:hover { background: #ffd15c; color: #000; }
+.btn:hover { background: #d89d00; color: var(--coffee); }
 
 /* Resposta de API */
 .resp {
@@ -86,6 +141,7 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
+  box-shadow: 0 12px 30px rgba(74, 53, 40, 0.07);
   border-radius: 4px;
   overflow-x: auto;
   font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
@@ -188,6 +244,10 @@ footer {
 footer p { margin: 0; }
 
 /* Mobile */
+@media (max-width: 1100px) {
+  .side-decoration { display: none; }
+}
+
 @media (max-width: 760px) {
   main { padding-top: 2.5rem; }
   .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-bottom: 3rem; }
